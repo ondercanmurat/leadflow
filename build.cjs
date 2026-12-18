@@ -1,0 +1,16 @@
+'use strict'
+// Package the interactive demo without the server, state files or remote assets.
+const fs=require('node:fs')
+const path=require('node:path')
+const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
+const embed=file=>'data:'+(file.endsWith('.woff2')?'font/woff2':'image/webp')+';base64,'+fs.readFileSync(path.join(__dirname,file)).toString('base64')
+const document=read('index.html')
+  .replace('<html lang=','<html data-offline lang=')
+  .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,file)=>'<style>'+read(file).replace(/url\((assets\/[\w.]+)\)/g,(_,asset)=>'url('+embed(asset)+')')+'</style>')
+  .replace(/src="(assets\/[\w.]+)"/g,(_,asset)=>'src="'+embed(asset)+'"')
+  .replace(/<script src="([^"]+)"><\/script>/g,(_,file)=>'<script>\n'+read(file)+'\n</script>')
+  .replace('</body>',()=>['Inter','InstrumentSerif'].map(n=>'<template><pre>'+read('assets/License-'+n+'.txt').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre></template>').join('\n')+'\n</body>')
+const out=path.join(__dirname,'dist')
+fs.mkdirSync(out,{recursive:true})
+fs.writeFileSync(path.join(out,'LeadFlow.html'),document)
+console.log('Wrote dist/LeadFlow.html ('+Math.ceil(Buffer.byteLength(document)/1024)+' KiB)')

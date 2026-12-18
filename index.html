@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#172e23">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Try LeadFlow. Submit a fictional project request and see how a small design studio can assign enquiries, preview replies and track follow-up.">
+<meta property="og:title" content="LeadFlow — Website to lead inbox">
+<meta property="og:description" content="A 24-second tour and interactive demo of enquiry routing by Murat Önder.">
+<meta property="og:image" content="https://www.muratcanonder.com/previews/leadflow.webp">
+<title>LeadFlow — Alder &amp; Row | Interactive demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2319392e'/%3E%3Cpath d='M6 20L15 11L20 16L26 10M6 26L15 17L20 22L26 16' fill='none' stroke='%23D7F79A' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 42Q3 42 2 21Q20 21 24 42ZM24 42Q45 42 46 21Q28 21 24 42ZM24 42Q20 22 6 16Q6 12 7 10Q23 16 24 42ZM24 42Q28 22 42 16Q42 12 41 10Q25 16 24 42ZM24 42Q25 24 17 14Q18 8 24 3Q30 8 31 14Q23 24 24 42Z"/>
+        <path d="M24 12V41M9 28Q16 36 24 42Q32 36 39 28"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<header class="bar">
+  <div class="lf-brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M2 10h12L22 2h9L17 16H2z" fill="#42b582"/>
+    <path d="M2 19h16L30 7v10L17 30H7l6-5H2z" fill="#086344"/>
+  </svg><strong>LeadFlow</strong><span class="tag">Demo</span></div>
+  <nav class="switcher" aria-label="Demo views">
+    <button id="web-tab" aria-pressed="true" aria-label="Website"><i data-i="globe"></i><span>Website</span></button>
+    <button id="in-tab" aria-pressed="false" aria-label="Lead inbox"><i data-i="inbox"></i><span><span class="wide">Lead inbox</span><span class="icase">Inbox</span></span><b id="new-count" hidden></b></button>
+  </nav>
+  <div class="tools">
+    <button class="reset" title="Reset demo" aria-label="Reset demo"><i data-i="reset"></i></button>
+    <button id="run"><i data-i="play"></i><span>Run demo</span></button>
+  </div>
+</header>
+<main id="website">
+  <section class="hero" aria-label="Alder and Row featured gardens" id="home">
+    <div class="slides" aria-hidden="true">
+      <img class="on" src="assets/hawthorn.webp" alt="" width="1774" height="887" fetchpriority="high">
+      <img src="assets/fitzroy.webp" alt="" width="1774" height="887" fetchpriority="low">
+      <img src="assets/flinders.webp" alt="" width="1774" height="887" fetchpriority="low">
+    </div>
+    <header class="site-nav wrap">
+      <a href="#home" class="brand"><svg aria-hidden="true"><use href="#leaf"/></svg>Alder &amp; Row</a>
+      <nav id="site-links" aria-label="Studio"><a href="#work">Projects</a><a href="#services">Services</a><a href="#about">Studio</a></nav>
+      <button class="outline-btn" data-contact>Get in touch<i data-i="up"></i></button>
+      <button class="menu" aria-label="Open studio menu" aria-controls="site-links" aria-expanded="false"><i data-i="menu"></i></button>
+    </header>
+    <div class="hero-main wrap">
+      <p class="eyebrow">Landscape design <span></span> Melbourne</p>
+      <h1>Gardens made<br>for <em>living.</em></h1>
+      <button data-contact class="light-btn">Start a project <i data-i="up"></i></button>
+    </div>
+    <div class="hero-foot wrap">
+      <div class="controls">
+        <button aria-label="Previous garden" id="prev"><i data-i="left"></i></button>
+        <button aria-label="Next garden" id="next"><i data-i="right"></i></button>
+        <div class="counter"><span id="slide-no">01</span><span class="track"><b></b></span>03</div>
+      </div>
+      <button class="featured" id="featured"><span aria-live="polite"><small>Featured project</small><span id="slide-name">Hawthorn House</span></span><i data-i="up"></i></button>
+    </div>
+  </section>
+  <section class="work wrap section" id="work">
+    <div class="line-title"><h2>Selected <em>gardens</em></h2><span class="kicker">01 — 03</span></div>
+    <div id="gallery"></div>
+  </section>
+  <section id="services" class="services wrap section">
+    <div><div class="kicker">What we do</div><h2>Studio <em>services</em></h2></div>
+    <div class="scope">
+      <details open><summary>Full garden design</summary><p>We plan paths, levels, outdoor rooms and planting around your daily routines. You’ll receive a master plan, materials palette and drawings to share with your landscaper.</p></details>
+      <details><summary>Planting design</summary><p>Keep the structure of your garden and rethink what grows there. We map sun and soil conditions, then prepare a planting layout, seasonal palette and care notes.</p></details>
+      <details><summary>Garden consultation</summary><p>Walk your garden with a designer for 90 minutes. We’ll talk through the tricky corners, decide what to keep and send a written list of practical next steps.</p></details>
+      <button class="dark-btn" data-contact>Discuss a project <i data-i="up"></i></button>
+    </div>
+  </section>
+  <footer id="about" class="studio wrap">
+    <svg aria-hidden="true"><use href="#leaf"/></svg>
+    <h2>The <em>studio</em></h2>
+    <p>Alder &amp; Row is a residential landscape design studio working across Melbourne and the Mornington Peninsula. We design around the shade of existing trees, the view from your kitchen and the places you gather.</p>
+    <button class="light-btn" data-contact>Get in touch <i data-i="up"></i></button>
+    <div class="footnote"><span>A fictional studio for the LeadFlow demo by Murat Önder</span><a href="#home">Back to top <i data-i="up"></i></a></div>
+  </footer>
+</main>
+<main id="inbox" hidden>
+  <div class="desk-inner">
+    <div class="desk-title"><div><span class="overline"><svg aria-hidden="true"><use href="#leaf"/></svg>Alder &amp; Row</span><h1>Lead inbox</h1></div>
+    <div class="desk-actions"><button class="reset" title="Reset demo" aria-label="Reset demo"><i data-i="reset"></i></button><button id="export"><i data-i="download"></i>Export CSV</button><button class="primary" id="add"><i data-i="plus"></i>New enquiry</button></div></div>
+    <div id="stats"></div>
+    <div class="workspace">
+      <section class="queue" aria-label="Enquiries">
+        <div class="searchbar"><div class="search"><i data-i="search"></i><input id="search" type="search" placeholder="Search enquiries" aria-label="Search enquiries"></div>
+        <select id="filter" aria-label="Filter by status"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Booked</option></select></div>
+        <div id="leads"></div>
+      </section>
+      <section id="detail" aria-label="Lead details"></section>
+    </div>
+    <aside class="local-note"><i data-i="lock"></i><span id="storage-info"></span></aside>
+  </div>
+</main>
+<dialog id="project" aria-labelledby="project-title"><button class="close" aria-label="Close project" data-close><i data-i="close"></i></button><div id="project-content"></div></dialog>
+<dialog id="contact" aria-labelledby="form-title">
+  <button class="close" data-close aria-label="Close enquiry"><i data-i="close"></i></button>
+  <div id="entry">
+    <div class="mini-brand"><svg aria-hidden="true"><use href="#leaf"/></svg>Alder &amp; Row</div>
+    <h2 id="form-title">Start a <em>project</em></h2>
+    <div class="demo-note"><i data-i="spark"></i><span>Use fictional details for this demo.</span><button id="fill">Fill example</button></div>
+    <form id="request" method="dialog" novalidate>
+      <label>Full name<input name="name" maxlength="80" required placeholder="Alex Morgan" autocomplete="off"></label>
+      <label>Email address<input name="email" maxlength="160" type="email" required placeholder="alex@example.com" autocomplete="off"></label>
+      <div class="pair">
+        <label>Project type<select name="service" required><option value="">Select service</option><option>Full garden design</option><option>Planting design</option><option>Garden consultation</option></select></label>
+        <label>Budget (AUD)<select name="budget" required><option value="">Select budget</option><option>Under $10k</option><option>$10k – $30k</option><option>$30k – $75k</option><option>$75k+</option><option>Undecided</option></select></label>
+      </div>
+      <label>About your garden <span class="opt">Optional</span><textarea name="notes" maxlength="650" placeholder="Tell us where you’re based and what you have in mind." rows="3"></textarea></label>
+      <p class="error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="dark-btn" id="submit"><span>Send enquiry</span><i data-i="up"></i></button>
+      <p id="form-hint">Local demo only. No emails or messages will be sent.</p>
+    </form>
+  </div>
+  <div id="receipt" hidden></div>
+</dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title">Reset this demo?</h2><p>This clears the local enquiries you added, restores the sample inbox and resets all statuses.</p>
+  <div><button data-close>Cancel</button><button class="primary" id="confirm-reset">Reset demo</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="flow.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
