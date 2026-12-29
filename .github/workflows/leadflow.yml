@@ -1,0 +1,31 @@
+name: LeadFlow tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Build both browser demos
+        run: |
+          node build.cjs
+          node v2/portable.cjs
+          test -s v2/leadflow-2.mp4
+          test -s v2/booking.webp
+      - name: Booking, classification and classic logic
+        run: node --test flow.test.js v2/intelligence.test.js v2/engine.test.js
+      - name: Install browser test runner
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Booking and portable browser tests
+        run: node --test v2/browser.test.cjs v2/portable.test.cjs
+      - name: Classic API and responsive browser tests
+        run: node check.cjs
