@@ -1,0 +1,37 @@
+'use strict'
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const path=require('node:path')
+const {pathToFileURL}=require('node:url')
+const {chromium}=require('playwright')
+const url=pathToFileURL(path.join(__dirname,'..','dist','leadflow-2.html')).href
+for(const width of [390,1366]){
+ test('portable booking, private calendar and reload at '+width+'px',async t=>{
+  const browser=await chromium.launch(process.env.CHANNEL?{channel:process.env.CHANNEL}:{})
+  t.after(()=>browser.close())
+  const p=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'})
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
+  p.setDefaultTimeout(6000)
+  const act=k=>p.locator('[data-act="'+k+'"]').first().click()
+  await p.goto(url)
+  await p.waitForSelector('.calendar .slot')
+  const chosen=()=>p.locator('.chosen').innerText()
+  const original=await chosen()
+  await act('next')
+  await act('sample')
+  await p.locator('#details .primary').click()
+  await act('confirm')
+  const link=await p.locator('.done a').getAttribute('href')
+  assert.match(decodeURIComponent(link),/BEGIN:VEVENT/)
+  assert.doesNotMatch(decodeURIComponent(link),/@example.com/)
+  await act('inspect')
+  await p.waitForSelector('dialog[open] .insight')
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+  await p.reload()
+  await p.waitForSelector('.calendar .slot')
+  assert.equal(await chosen(),original)
+  assert.deepEqual(errors,[])
+ })
+}
